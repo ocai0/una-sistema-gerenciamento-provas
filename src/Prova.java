@@ -3,7 +3,7 @@ import java.util.ArrayList;
 
 class Prova {
     private String titulo = "";
-    private List questoes = new ArrayList<Questao>();
+    private List<Questao> questoes = new ArrayList<Questao>();
     double pontuacaoMaxima = .0f;
     
     Prova() {}
@@ -30,8 +30,16 @@ class Prova {
         return this.pontuacaoMaxima;
     }
 
-    public double corrigirProva(List respostas) throws Exception {
-        throw new Exception("A fazer");
+    public double corrigirProva(List<String> respostas) {
+        int indicePergunta = 0;
+        double valorTotalObtido = .0f;
+        for(String resposta : respostas) {
+            Questao questao = this.questoes.get(indicePergunta++);
+            double valorObtido = questao.corrigir(resposta);
+            valorTotalObtido += valorObtido;
+            System.out.println(String.format("Questão %s\nResposta: %s\nGabarito: %d", questao.obterEnunciado(), resposta, valorObtido));
+        }
+        return valorTotalObtido;
     }
 
     public List<Questao> obterQuestoes() {

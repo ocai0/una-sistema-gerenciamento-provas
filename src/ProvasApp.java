@@ -1,6 +1,7 @@
 import java.util.Scanner;
 import java.util.NoSuchElementException;
 import java.util.List;
+import java.util.ArrayList;
 
 public class ProvasApp {
     public static void main(String[] args) {
@@ -12,8 +13,8 @@ public class ProvasApp {
                 ProvasApp.listarQuestoes(prova);
                 break;
             case "2":
-                ProvasApp.responderProva(prova);
-                ProvasApp.corrigirProva(prova);
+                ArrayList<String> respostas = ProvasApp.responderProva(prova, entradaTerminal);
+                ProvasApp.corrigirProva(prova, respostas);
                 ProvasApp.exibirResultados(prova);
                 break;
             case "3":
@@ -36,12 +37,18 @@ public class ProvasApp {
         while(numeroDaQuestao < totalDeQuestoes);
     }
 
-    public static void responderProva(Prova prova) {
-
+    public static ArrayList<String> responderProva(Prova prova, Scanner dispositivoEntrada) {
+        ArrayList<String> respostas = new ArrayList<String>();
+        for(Questao questao : prova.obterQuestoes()) {
+            System.out.println(questao.obterEnunciado());
+            respostas.add(ProvasApp.obterEntrada(dispositivoEntrada));
+        }
+        return respostas;
     }
 
-    public static void corrigirProva(Prova prova) {
-
+    public static void corrigirProva(Prova prova, ArrayList<String> respostas) {
+        double pontosObtidos = prova.corrigirProva(respostas);
+        System.out.println("Sua pontuação foi de: " + pontosObtidos);
     }
 
     public static void exibirResultados(Prova prova) {
