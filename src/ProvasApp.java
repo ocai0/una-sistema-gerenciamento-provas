@@ -26,15 +26,16 @@ public class ProvasApp {
     }
 
     public static void listarQuestoes(Prova prova) {
-        int numeroDaQuestao = 1;
+        int indiceDaQuestao = 0;
         List<Questao> questoes = prova.obterQuestoes();
         int totalDeQuestoes = questoes.size();
 
         do { 
-            Questao questao = questoes.get(numeroDaQuestao -1);
-            System.out.println((numeroDaQuestao++) + ": " + questao.obterEnunciado());
+            Questao questao = questoes.get(indiceDaQuestao);
+            System.out.println((indiceDaQuestao + 1) + ": " + questao.obterEnunciado());
+            indiceDaQuestao++;
         } 
-        while(numeroDaQuestao < totalDeQuestoes);
+        while(indiceDaQuestao < totalDeQuestoes);
     }
 
     public static ArrayList<String> responderProva(Prova prova, Scanner dispositivoEntrada) {
