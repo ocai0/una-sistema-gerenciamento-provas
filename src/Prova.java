@@ -1,3 +1,4 @@
+import java.util.List;
 import java.util.ArrayList;
 
 class Prova {
@@ -19,16 +20,21 @@ class Prova {
         return this.titulo;
     }
 
-    public adicionarQuestao(Questao novaQuestao) {
+    public int adicionarQuestao(Questao novaQuestao) {
         this.questoes.add(novaQuestao);
-        this.pontuacaoMaxima += novaQuestao.peso;
+        this.pontuacaoMaxima += novaQuestao.obterPeso();
+        return this.questoes.size();
     }
 
     public double valorTotal() {
         return this.pontuacaoMaxima;
     }
 
-    public double corrigirProva(List respostas) {
+    public double corrigirProva(List respostas) throws Exception {
         throw new Exception("A fazer");
+    }
+
+    public List<Questao> obterQuestoes() {
+        return this.questoes;
     }
 }

@@ -1,5 +1,6 @@
 import java.util.Scanner;
 import java.util.NoSuchElementException;
+import java.util.List;
 
 public class ProvasApp {
     public static void main(String[] args) {
@@ -25,9 +26,13 @@ public class ProvasApp {
 
     public static void listarQuestoes(Prova prova) {
         int numeroDaQuestao = 1;
-        int totalDeQuestoes = prova.enunciado.size();
+        List<Questao> questoes = prova.obterQuestoes();
+        int totalDeQuestoes = questoes.size();
 
-        do { System.out.println((numeroDaQuestao++) + ": " + questao.enunciado); } 
+        do { 
+            Questao questao = questoes.get(numeroDaQuestao -1);
+            System.out.println((numeroDaQuestao++) + ": " + questao.obterEnunciado());
+        } 
         while(numeroDaQuestao < totalDeQuestoes);
     }
 
