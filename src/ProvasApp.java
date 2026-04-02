@@ -42,6 +42,14 @@ public class ProvasApp {
         ArrayList<String> respostas = new ArrayList<String>();
         for(Questao questao : prova.obterQuestoes()) {
             System.out.println(questao.obterEnunciado());
+            if(questao instanceof QuestaoMultiplaEscolha) {
+                String[] letras = {"a", "b", "c", "d", "e", "f"};
+                int indiceDaOpcao = 0;
+                QuestaoMultiplaEscolha questaoMultiplaEscolha = (QuestaoMultiplaEscolha) questao;
+                for(String opcao : questaoMultiplaEscolha.obterOpcoes()) {
+                    System.out.println(String.format("%s) %s", letras[indiceDaOpcao++], opcao));
+                }
+            }
             respostas.add(ProvasApp.obterEntrada(dispositivoEntrada));
         }
         return respostas;

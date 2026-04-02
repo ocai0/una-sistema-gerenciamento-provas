@@ -43,6 +43,10 @@ class QuestaoMultiplaEscolha extends Questao {
         return this.opcoes.size();
     }
 
+    public ArrayList<String> obterOpcoes() {
+        return this.opcoes;
+    }
+
     public double corrigir(String resposta) {
         return .0f;
     }
