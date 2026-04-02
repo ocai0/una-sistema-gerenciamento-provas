@@ -1,3 +1,3 @@
 interface Corrigivel {
-    double corrigir(String _);
+    double corrigir();
 }
