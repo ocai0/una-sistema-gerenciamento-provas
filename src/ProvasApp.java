@@ -1,17 +1,16 @@
-import java.util.Scanner;
-import java.util.NoSuchElementException;
+import java.util.*;
 
 public class ProvasApp {
     public static void main(String[] args) {
         Scanner entradaTerminal = new Scanner(System.in);
-        Prova prova = FabricaDeProva.gerar();
+        Prova prova = ProvasApp.gerarProva();
         String opcaoSelecionada = ProvasApp.imprimirMenuPrincipal(entradaTerminal);
         switch(opcaoSelecionada) {
             case "1":
                 ProvasApp.listarQuestoes(prova);
                 break;
             case "2":
-                ProvasApp.responderProva(prova);
+                ProvasApp.responderProva(prova, entradaTerminal);
                 ProvasApp.corrigirProva(prova);
                 ProvasApp.exibirResultados(prova);
                 break;
@@ -19,7 +18,6 @@ public class ProvasApp {
                 ProvasApp.sair();
                 break;
         }
-
         entradaTerminal.close();
     }
 
@@ -31,16 +29,24 @@ public class ProvasApp {
         while(numeroDaQuestao < totalDeQuestoes);
     }
 
-    public static void responderProva(Prova prova) {
-
+    public static void responderProva(Prova prova, Scanner dispositivoEntrada) {
+        //para cada pergunta
+        // exibe a pergunta
+        // cata a resposta
+        // retorna resposta
     }
 
     public static void corrigirProva(Prova prova) {
-
+        // pra cada pergunta
+        // comapra respota com gabarito
+        // contabiliza pontuacao
     }
 
     public static void exibirResultados(Prova prova) {
-
+        // pra cada pergunta
+            // exibir numero e nota obtida
+        // valor Obtido na prova
+        // valor maximo da prova
     }
 
     public static void sair() {
