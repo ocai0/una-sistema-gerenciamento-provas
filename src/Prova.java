@@ -37,7 +37,7 @@ class Prova {
             Questao questao = this.questoes.get(indicePergunta++);
             double valorObtido = questao.corrigir(resposta);
             valorTotalObtido += valorObtido;
-            System.out.println(String.format("Questão %s\nResposta: %s\nGabarito: %d", questao.obterEnunciado(), resposta, valorObtido));
+            System.out.println(String.format("Questão %s\nResposta: %s\nGabarito: %f", questao.obterEnunciado(), resposta, valorObtido));
         }
         return valorTotalObtido;
     }
